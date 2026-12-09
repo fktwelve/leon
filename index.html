@@ -30,7 +30,26 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function go(id){$(id)?.scrollIntoView({behavior:"smooth"})}
 let seen={};try{seen=JSON.parse(localStorage.getItem("tnav241progress")||"{}")}catch(e){}
 function setProgress(){let n=Object.values(seen).filter(Boolean).length;$("progress").style.width=(n/S.length*100)+"%";$("progressText").textContent=n+" из "+S.length+" разделов"}
-function sectionMarkup(s,i){return '<section class="card lesson" id="s'+i+'"><div class="kicker">'+esc(s.tag)+'</div><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.why)+'</p><h3>Куда нажимать в версии 24.1</h3><ol class="steps">'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+(s.formula?'<h3>Формулы</h3>'+s.formula.map(x=>'<div class="formula">'+esc(x)+'</div>').join(""):"")+'<div class="panel"><strong>Что проверить</strong><p>'+esc(s.check)+'</p></div><div class="answer"><strong>Ответ преподавателю</strong><p>'+esc(s.say)+'</p></div><h3>Оригинальные рисунки</h3><div class="shots">'+s.shots.map(x=>'<button class="shot" data-page="'+x[0]+'"><b>PDF '+x[0]+'</b>'+esc(x[1])+'</button>').join("")+'</div><p class="source">Источник: печатные страницы '+esc(s.page)+'. Номера у рисунков соответствуют физическим страницам PDF.</p><h3>Термины</h3><div class="terms">'+s.terms.map(t=>'<div class="term"><b>'+esc(t[0])+'</b> — '+esc(t[1])+'</div>').join("")+'</div><label class="check"><input type="checkbox" data-index="'+i+'" '+(seen[i]?"checked":"")+'> Раздел выучен</label></section>'}
+function formatFormula(value){
+  const indices={
+    Vэфф:"V|эфф",Vгеом:"V|геом",Vпор:"V|пор",Vпл:"V|пл",Vст:"V|ст",
+    Vэфф_прод:"V|эфф,прод",HCPVg:"HCPV|g",Bg:"B|g",Sg:"S|g",Sgi:"S|gi",
+    Sw:"S|w",Pст:"P|ст",Pпл:"P|пл",Fст:"F|ст",KT:"K|T",KC5:"K|C5+",
+    NTGi:"NTG|i",Vi:"V|i",φi:"φ|i",φaq:"φ|aq",cw:"c|w",cp:"c|p",
+    kri:"k|ri",ki:"k|i",kабс:"k|абс",λi:"λ|i",μi:"μ|i",Pc:"P|c",
+    Pg:"P|g",Pw:"P|w",Pзаб:"P|заб",Pуст:"P|уст",qg:"q|g",Qнак:"Q|нак",Qост:"Q|ост"
+  };
+  return esc(value)
+    .replace(/Vэфф,прод|KC5\+|k_z|[\p{L}]+/gu,token=>{
+      if(token==="k_z")return "k<sub>z</sub>";
+      const key=token==="Vэфф,прод"?"Vэфф_прод":token==="KC5+"?"KC5":token;
+      if(!Object.hasOwn(indices,key))return token;
+      const [base,index]=indices[key].split("|");
+      return base+"<sub>"+index+"</sub>";
+    })
+    .replace(/10\^\(([^()]+)\)/g,"10<sup>$1</sup>");
+}
+function sectionMarkup(s,i){return '<section class="card lesson" id="s'+i+'"><div class="kicker">'+esc(s.tag)+'</div><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.why)+'</p><h3>Куда нажимать в версии 24.1</h3><ol class="steps">'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+(s.formula?'<h3>Формулы</h3>'+s.formula.map(x=>'<div class="formula">'+formatFormula(x)+'</div>').join(""):"")+'<div class="panel"><strong>Что проверить</strong><p>'+esc(s.check)+'</p></div><div class="answer"><strong>Ответ преподавателю</strong><p>'+esc(s.say)+'</p></div><h3>Оригинальные рисунки</h3><div class="shots">'+s.shots.map(x=>'<button class="shot" data-page="'+x[0]+'"><b>PDF '+x[0]+'</b>'+esc(x[1])+'</button>').join("")+'</div><p class="source">Источник: печатные страницы '+esc(s.page)+'. Номера у рисунков соответствуют физическим страницам PDF.</p><h3>Термины</h3><div class="terms">'+s.terms.map(t=>'<div class="term"><b>'+esc(t[0])+'</b> — '+esc(t[1])+'</div>').join("")+'</div><label class="check"><input type="checkbox" data-index="'+i+'" '+(seen[i]?"checked":"")+'> Раздел выучен</label></section>'}
 $("chapters").innerHTML=S.map(sectionMarkup).join("");
 $("nav").innerHTML=S.map((s,i)=>'<a href="#s'+i+'">'+esc(s.tag.slice(0,2))+' · '+esc(s.title)+'</a>').join("");
 document.querySelectorAll("[data-index]").forEach(x=>x.onchange=()=>{seen[x.dataset.index]=x.checked;try{localStorage.setItem("tnav241progress",JSON.stringify(seen))}catch(e){}setProgress()});
