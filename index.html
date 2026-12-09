@@ -130,6 +130,26 @@ body>header{position:sticky;top:0;padding:8px max(12px,env(safe-area-inset-right
   .ofp-key var{display:block}
 }
 .ofp-point{border-top:1px solid #e1e3e8;padding-top:8px}.ofp-point h4{margin:0;font-size:14px}.ofp-point p{margin:5px 0 8px;font-size:14px}
+
+.key-equation{margin:8px 0;padding:9px 11px;background:#fff;border:1px solid #e1e3e8;border-radius:12px;min-width:0}
+.key-expression{display:flex;align-items:center;padding:2px 0 7px;font-size:clamp(16px,2.4vw,21px);line-height:1.3;color:#20242b}
+.key-expression math,.key-substitution math{font-size:inherit}
+.key-values{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;border-top:1px solid #edf0f3;padding-top:6px}
+.key-substitution{display:inline-flex;align-items:center;font-size:clamp(13px,1.8vw,16px);color:#4b5463}
+.key-reference{font-size:13px}
+.key-result{font-size:clamp(14px,2vw,17px);font-variant-numeric:tabular-nums;line-height:1.35;color:#075b9d;white-space:nowrap;max-width:100%}
+.key-relation{margin-right:5px}
+@media(max-width:360px){.key-equation{padding:7px 8px}.key-values{column-gap:6px}}
+
+#quiz .learning-image{max-width:860px}
+.quiz-zoom-cue{display:block;text-align:right;font-size:12px;font-weight:650;color:var(--blue);padding:3px 4px 1px}
+@media(max-width:850px){
+  #quiz:not(.quiz-finished) #qbody{max-height:max(200px,calc(100vh - 342px));max-height:max(200px,calc(100svh - 342px));overflow:auto;min-width:0;padding:2px 2px 5px}
+  #quiz .learning-image{width:100%;margin-inline:0}
+  #quiz .learning-image img{max-height:230px;max-height:min(32svh,230px)}
+  #quiz-dock{position:relative;bottom:auto;margin-top:5px}
+  #quiz:not(.quiz-finished) #feedback[hidden]{display:grid;visibility:hidden;min-height:25px}
+}
 </style></head><body><header><span class="brand">tNavigator / Study</span><span class="version">24.1</span><button id="mobileMenu" type="button" aria-controls="studyAside" aria-expanded="false">☰ Меню</button><div class="toolbar"><button onclick="go('guide')">Учебник</button><button onclick="go('quiz')">Контрольная</button><button onclick="go('defense')">Защита</button><button onclick="window.print()">Печать / PDF</button></div></header>
 <div id="mobileBackdrop" aria-hidden="true"></div><div class="wrap"><aside id="studyAside"><div class="mobileNavHead"><b>Разделы учебника</b><button id="mobileClose" aria-label="Закрыть меню">✕</button></div><div class="mobileActions"><button data-jump="guide">Учебник</button><button data-jump="quiz">Контрольная</button><button data-jump="defense">Защита</button><button id="mobilePrint">Печать / PDF</button></div><small>МАРШРУТ ПОДГОТОВКИ</small><div class="meter"><b id="progress" style="width:0%"></b></div><small id="progressText">0 из 12 разделов</small><input id="search" placeholder="Поиск: ОФП, VFP, ГДИС…"><nav id="nav"></nav><a href="#calc">Калькуляторы</a><a href="#ofp-theory">Теория ОФП</a><a href="#quiz">Тренировочная КР</a><a href="#flash">Карточки</a><a href="#tasks">Формулы и результаты</a><a href="#defense">Вопросы на защите</a></aside><main>
 <section class="hero"><div id="image-load-status" class="image-load-status"><span>Загружаем иллюстрации…</span></div><div class="eyebrow">Практическое руководство · РГУ нефти и газа</div><h1>Понять модель.<br>Защитить уверенно.</h1><p>Пошаговая инструкция по интерфейсу 24.1, физика газовой залежи, формулы, контрольная и готовые ответы преподавателю. Всё на базе пособия 2025 года.</p><div class="stats"><div class="stat"><b>12</b><span>учебных модулей</span></div><div class="stat"><b>40</b><span>вопросов КР</span></div><div class="stat"><b>21,15</b><span>МПа · начальное P</span></div><div class="stat"><b>80,2%</b><span>КИГ · учебный пример</span></div></div></section>
@@ -169,8 +189,8 @@ body>header{position:sticky;top:0;padding:8px max(12px,env(safe-area-inset-right
 <div class="panel">
 <h3>Пористость и проницаемость: цепочка расчёта</h3>
 <p>Для аквифера откройте статистику <code>Net_Volume</code> и <code>Pore_Volume</code> на укрупнённой сетке с фильтром <code>ACTNUM = 0</code>. Возьмите суммы по одной и той же водоносной области и сохраните точные числа до округления.</p>
-<div class="formula">φ<sub>aq</sub> = ΣV<sub>пор</sub> / ΣV<sub>эфф</sub> ≈ 10,09 / 45,289 ≈ <strong>0,22</strong></div>
-<div class="formula">k<sub>aq</sub> = 10<sup>19,9 × φ<sub>aq</sub> − 2,65</sup> = 10<sup>19,9 × 0,22 − 2,65</sup> ≈ <strong>53,46 мД</strong></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>φ</mi><mtext>aq</mtext></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>V</mi><mtext>пор</mtext></msub></mrow><mrow><mo>∑</mo><msub><mi>V</mi><mtext>эфф</mtext></msub></mrow></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>10,09</mn><mn>45,289</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>0,22</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>k</mi><mtext>aq</mtext></msub><mo>=</mo><msup><mn>10</mn><mrow><mn>19,9</mn><mo>×</mo><msub><mi>φ</mi><mtext>aq</mtext></msub><mo>−</mo><mn>2,65</mn></mrow></msup></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>10</mn><mrow><mn>19,9</mn><mo>×</mo><mn>0,22</mn><mo>−</mo><mn>2,65</mn></mrow></msup></math></span><strong class="key-result"><span class="key-relation">≈</span>53,46 мД</strong></div></div>
 <p class="source">Учебные значения: рисунки 43 и 45. На экране пособия пористость округлена до 0,22, и 53,46 мД получается при подстановке именно округлённого числа.</p>
 <p>Для кубов модели эту же зависимость применяют к <code>PORO</code> <strong>в каждой ячейке</strong>. Если в отдельной ячейке φ = 0,22, получается <strong>PERMX = PERMY ≈ 53,46 мД</strong>, а <strong>PERMZ ≈ 5,35 мД</strong> при коэффициенте 0,1. Среднее по готовому кубу проницаемости берите из статистики. Из-за степени оно обычно отличается от проницаемости, рассчитанной по средней пористости.</p>
 <details id="own-aquifer">
@@ -188,25 +208,25 @@ body>header{position:sticky;top:0;padding:8px max(12px,env(safe-area-inset-right
 <div class="result-grid">
 <article class="panel"><h3>Средние параметры залежи</h3>
 <p>Делите суммы объёмов из одного региона и одной зоны. Пример для залежи 1 геологической модели, таблица 2.</p>
-<div class="formula">NTG = V<sub>эфф</sub> / V<sub>геом</sub> = 3492 / 5315 ≈ <strong>0,657</strong></div>
-<div class="formula">φ = V<sub>пор</sub> / V<sub>эфф</sub> = 800 / 3492 ≈ <strong>0,229</strong></div>
-<div class="formula">S<sub>g</sub> = HCPV<sub>g</sub> / V<sub>пор</sub> = 407 / 800 ≈ <strong>0,509</strong></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>NTG</mi><mo>=</mo><mfrac><msub><mi>V</mi><mtext>эфф</mtext></msub><msub><mi>V</mi><mtext>геом</mtext></msub></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3 492</mn><mn>5 315</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>0,657</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>φ</mi><mo>=</mo><mfrac><msub><mi>V</mi><mtext>пор</mtext></msub><msub><mi>V</mi><mtext>эфф</mtext></msub></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>800</mn><mn>3 492</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>0,229</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>S</mi><mtext>g</mtext></msub><mo>=</mo><mfrac><msub><mi>HCPV</mi><mtext>g</mtext></msub><msub><mi>V</mi><mtext>пор</mtext></msub></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>407</mn><mn>800</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>0,509</strong></div></div>
 </article>
 <article class="panel"><h3>Параметры аквифера</h3>
-<div class="formula">c<sub>aq</sub> = c<sub>пор</sub> + c<sub>воды</sub> = (3,5 + 4,8) × 10<sup>−5</sup> = <strong>8,3 × 10<sup>−5</sup> бар<sup>−1</sup></strong></div>
-<div class="formula">r<sub>aq</sub> = √(A / π) → <strong>1955,83 м</strong></div>
-<div class="formula">h<sub>aq</sub> = V<sub>эфф. продуктивной части</sub> / A → <strong>3,6 м</strong></div>
-<p class="source">Радиус и толщина — ориентиры из рисунка 45. Для своей подстановки возьмите площадь из Aquifer Area, эффективный объём — из продуктивной части, оставленной в модели.</p>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>c</mi><mtext>aq</mtext></msub><mo>=</mo><msub><mi>c</mi><mtext>пор</mtext></msub><mo>+</mo><msub><mi>c</mi><mtext>воды</mtext></msub></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>(</mo><mn>3,5</mn><mo>+</mo><mn>4,8</mn><mo>)</mo><mo>×</mo><msup><mn>10</mn><mn>−5</mn></msup></math></span><strong class="key-result"><span class="key-relation">=</span>8,3 × 10<sup>−5</sup> бар<sup>−1</sup></strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>r</mi><mtext>aq</mtext></msub><mo>=</mo><msqrt><mfrac><mi>A</mi><mi>π</mi></mfrac></msqrt></math></div><div class="key-values"><span class="key-substitution"><span class="key-reference">По пособию</span></span><strong class="key-result">1 955,83 м</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>h</mi><mtext>aq</mtext></msub><mo>=</mo><mfrac><msub><mi>V</mi><mtext>эфф, прод</mtext></msub><mi>A</mi></mfrac></math></div><div class="key-values"><span class="key-substitution"><span class="key-reference">По пособию</span></span><strong class="key-result">3,6 м</strong></div></div>
+<p class="source">Радиус и толщина — ориентиры из рисунка 45. Для своей подстановки возьмите площадь из Aquifer Area, эффективный объём — из продуктивной части, оставленной в модели (V<sub>эфф, прод</sub>).</p>
 </article>
 <article class="panel"><h3>Начальные запасы газа</h3>
-<div class="formula">GIIP<sub>1</sub> = HCPV<sub>g</sub> / B<sub>g</sub> = 407 000 / 0,00483 ≈ <strong>84,3 млн ст. м³</strong></div>
-<div class="formula">GIIP<sub>2</sub> = 1 430 000 / 0,00483 ≈ <strong>296,1 млн ст. м³</strong></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>GIIP</mi><mtext>1</mtext></msub><mo>=</mo><mfrac><msub><mi>HCPV</mi><mtext>g</mtext></msub><msub><mi>B</mi><mtext>g</mtext></msub></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>407 000</mn><mn>0,00483</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>84,3 млн ст. м³</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>GIIP</mi><mtext>2</mtext></msub><mo>=</mo><mfrac><msub><mi>HCPV</mi><mtext>g</mtext></msub><msub><mi>B</mi><mtext>g</mtext></msub></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1 430 000</mn><mn>0,00483</mn></mfrac></math></span><strong class="key-result"><span class="key-relation">≈</span>296,1 млн ст. м³</strong></div></div>
 <p>В геологической модели итог около <strong>380 млн ст. м³</strong>. После инициализации в <code>Result_1</code> ориентир по обоим регионам — <strong>376,037 млн ст. м³</strong>. При переменном Bg используйте расчёт с кубом <code>INIT_Bg</code>; деление на одно число — пример для постоянного Bg.</p>
 </article>
 <article class="panel"><h3>Извлечение и остаток газа</h3>
-<div class="formula">КИГ = Q<sub>нак</sub> / GIIP × 100% → <strong>80,2%</strong></div>
-<div class="formula">Q<sub>нак</sub> ≈ 376,037 × 0,802 ≈ <strong>301,6 млн ст. м³</strong></div>
-<div class="formula">Q<sub>ост</sub> = GIIP − Q<sub>нак</sub> ≈ <strong>74,5 млн ст. м³</strong></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>КИГ</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>нак</mtext></msub><mi>GIIP</mi></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math></div><div class="key-values"><span class="key-substitution"><span class="key-reference">По пособию</span></span><strong class="key-result">80,2%</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Q</mi><mtext>нак</mtext></msub><mo>=</mo><mi>GIIP</mi><mo>×</mo><mfrac><mi>КИГ</mi><mn>100</mn><mo>%</mo></mfrac></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>376,037</mn><mo>×</mo><mn>0,802</mn></math></span><strong class="key-result"><span class="key-relation">≈</span>301,6 млн ст. м³</strong></div></div>
+<div class="key-equation"><div class="key-expression"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Q</mi><mtext>ост</mtext></msub><mo>=</mo><mi>GIIP</mi><mo>−</mo><msub><mi>Q</mi><mtext>нак</mtext></msub></math></div><div class="key-values"><span class="key-substitution"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>376,037</mn><mo>−</mo><mn>301,582</mn></math></span><strong class="key-result"><span class="key-relation">≈</span>74,5 млн ст. м³</strong></div></div>
 <p>Накопленная добыча и остаток здесь оценены по округлённому КИГ из пособия. Для отчёта берите точное накопленное значение из своего <code>Result_2</code> и тот же состав регионов, что в GIIP.</p>
 </article>
 </div>
@@ -269,7 +289,7 @@ $("skin").oninput=()=>{let s=+$("skin").value,k=5/(5+s)*100;$("skinval").textCon
 $("kr").oninput=()=>{let k=+$("kr").value;$("krval").textContent=fmt(k);$("krout").textContent=fmt(80*k)+" мД"};
 function learningImage(file,label){
   const [width,height]=imageDimensions[file];
-  return '<button class="learning-image" type="button" aria-label="Увеличить изображение" data-learning-image="'+file+'"><img src="assets/images/'+file+'" width="'+width+'" height="'+height+'" alt="'+esc(label)+'" decoding="async"></button>';
+  return '<button class="learning-image" type="button" aria-label="Увеличить изображение" data-learning-image="'+file+'"><img src="assets/images/'+file+'" width="'+width+'" height="'+height+'" alt="'+esc(label)+'" decoding="async"><span class="quiz-zoom-cue" aria-hidden="true">Увеличить</span></button>';
 }
 const allQuizQuestions=Q.map((_,index)=>index);
 const quizReviewKey="tnav241-quiz-review";
@@ -308,6 +328,8 @@ ownAquifer.addEventListener("submit",event=>{
 });
 function renderQuiz(){
   const finished=qidx>=quizQueue.length;
+  $("quiz").classList.toggle("quiz-finished",finished);
+  quizBody.scrollTop=0;
   quizFeedback.hidden=true;
   quizFeedback.querySelector("details").open=false;
   $("feedback-status").textContent="";
