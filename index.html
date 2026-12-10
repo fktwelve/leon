@@ -141,15 +141,6 @@ body>header{position:sticky;top:0;padding:8px max(12px,env(safe-area-inset-right
 .key-relation{margin-right:5px}
 @media(max-width:360px){.key-equation{padding:7px 8px}.key-values{column-gap:6px}}
 
-#quiz .learning-image{max-width:860px}
-.quiz-zoom-cue{display:block;text-align:right;font-size:12px;font-weight:650;color:var(--blue);padding:3px 4px 1px}
-@media(max-width:850px){
-  #quiz:not(.quiz-finished) #qbody{max-height:max(200px,calc(100vh - 342px));max-height:max(200px,calc(100svh - 342px));overflow:auto;min-width:0;padding:2px 2px 5px}
-  #quiz .learning-image{width:100%;margin-inline:0}
-  #quiz .learning-image img{max-height:230px;max-height:min(32svh,230px)}
-  #quiz-dock{position:relative;bottom:auto;margin-top:5px}
-  #quiz:not(.quiz-finished) #feedback[hidden]{display:grid;visibility:hidden;min-height:25px}
-}
 </style></head><body><header><span class="brand">tNavigator / Study</span><span class="version">24.1</span><button id="mobileMenu" type="button" aria-controls="studyAside" aria-expanded="false">☰ Меню</button><div class="toolbar"><button onclick="go('guide')">Учебник</button><button onclick="go('quiz')">Контрольная</button><button onclick="go('defense')">Защита</button><button onclick="window.print()">Печать / PDF</button></div></header>
 <div id="mobileBackdrop" aria-hidden="true"></div><div class="wrap"><aside id="studyAside"><div class="mobileNavHead"><b>Разделы учебника</b><button id="mobileClose" aria-label="Закрыть меню">✕</button></div><div class="mobileActions"><button data-jump="guide">Учебник</button><button data-jump="quiz">Контрольная</button><button data-jump="defense">Защита</button><button id="mobilePrint">Печать / PDF</button></div><small>МАРШРУТ ПОДГОТОВКИ</small><div class="meter"><b id="progress" style="width:0%"></b></div><small id="progressText">0 из 12 разделов</small><input id="search" placeholder="Поиск: ОФП, VFP, ГДИС…"><nav id="nav"></nav><a href="#calc">Калькуляторы</a><a href="#ofp-theory">Теория ОФП</a><a href="#quiz">Тренировочная КР</a><a href="#flash">Карточки</a><a href="#tasks">Формулы и результаты</a><a href="#defense">Вопросы на защите</a></aside><main>
 <section class="hero"><div id="image-load-status" class="image-load-status"><span>Загружаем иллюстрации…</span></div><div class="eyebrow">Практическое руководство · РГУ нефти и газа</div><h1>Понять модель.<br>Защитить уверенно.</h1><p>Пошаговая инструкция по интерфейсу 24.1, физика газовой залежи, формулы, контрольная и готовые ответы преподавателю. Всё на базе пособия 2025 года.</p><div class="stats"><div class="stat"><b>12</b><span>учебных модулей</span></div><div class="stat"><b>40</b><span>вопросов КР</span></div><div class="stat"><b>21,15</b><span>МПа · начальное P</span></div><div class="stat"><b>80,2%</b><span>КИГ · учебный пример</span></div></div></section>
@@ -289,7 +280,7 @@ $("skin").oninput=()=>{let s=+$("skin").value,k=5/(5+s)*100;$("skinval").textCon
 $("kr").oninput=()=>{let k=+$("kr").value;$("krval").textContent=fmt(k);$("krout").textContent=fmt(80*k)+" мД"};
 function learningImage(file,label){
   const [width,height]=imageDimensions[file];
-  return '<button class="learning-image" type="button" aria-label="Увеличить изображение" data-learning-image="'+file+'"><img src="assets/images/'+file+'" width="'+width+'" height="'+height+'" alt="'+esc(label)+'" decoding="async"><span class="quiz-zoom-cue" aria-hidden="true">Увеличить</span></button>';
+  return '<button class="learning-image" type="button" aria-label="Увеличить изображение" data-learning-image="'+file+'"><img src="assets/images/'+file+'" width="'+width+'" height="'+height+'" alt="'+esc(label)+'" decoding="async"></button>';
 }
 const allQuizQuestions=Q.map((_,index)=>index);
 const quizReviewKey="tnav241-quiz-review";
@@ -328,8 +319,6 @@ ownAquifer.addEventListener("submit",event=>{
 });
 function renderQuiz(){
   const finished=qidx>=quizQueue.length;
-  $("quiz").classList.toggle("quiz-finished",finished);
-  quizBody.scrollTop=0;
   quizFeedback.hidden=true;
   quizFeedback.querySelector("details").open=false;
   $("feedback-status").textContent="";
